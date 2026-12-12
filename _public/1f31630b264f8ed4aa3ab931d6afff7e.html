@@ -1,0 +1,1763 @@
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_4cd994e3e93cacdfd39633e7c8ea942a {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;/*
+ * Glyphicons Halflings -- the icon font used by folium&#x27;s default Awesome Markers
+ * (Icon(prefix=&quot;glyphicon&quot;)). Extracted from Bootstrap 3&#x27;s glyphicon rules only.
+ *
+ * folium previously loaded netdna&#x27;s bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:&#x27;Glyphicons Halflings&#x27;;src:url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot&#x27;);src:url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix&#x27;) format(&#x27;embedded-opentype&#x27;),url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff&#x27;) format(&#x27;woff&#x27;),url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf&#x27;) format(&#x27;truetype&#x27;),url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular&#x27;) format(&#x27;svg&#x27;);}.glyphicon{position:relative;top:1px;display:inline-block;font-family:&#x27;Glyphicons Halflings&#x27;;font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:&quot;\2a&quot;;}
+.glyphicon-plus:before{content:&quot;\2b&quot;;}
+.glyphicon-euro:before{content:&quot;\20ac&quot;;}
+.glyphicon-minus:before{content:&quot;\2212&quot;;}
+.glyphicon-cloud:before{content:&quot;\2601&quot;;}
+.glyphicon-envelope:before{content:&quot;\2709&quot;;}
+.glyphicon-pencil:before{content:&quot;\270f&quot;;}
+.glyphicon-glass:before{content:&quot;\e001&quot;;}
+.glyphicon-music:before{content:&quot;\e002&quot;;}
+.glyphicon-search:before{content:&quot;\e003&quot;;}
+.glyphicon-heart:before{content:&quot;\e005&quot;;}
+.glyphicon-star:before{content:&quot;\e006&quot;;}
+.glyphicon-star-empty:before{content:&quot;\e007&quot;;}
+.glyphicon-user:before{content:&quot;\e008&quot;;}
+.glyphicon-film:before{content:&quot;\e009&quot;;}
+.glyphicon-th-large:before{content:&quot;\e010&quot;;}
+.glyphicon-th:before{content:&quot;\e011&quot;;}
+.glyphicon-th-list:before{content:&quot;\e012&quot;;}
+.glyphicon-ok:before{content:&quot;\e013&quot;;}
+.glyphicon-remove:before{content:&quot;\e014&quot;;}
+.glyphicon-zoom-in:before{content:&quot;\e015&quot;;}
+.glyphicon-zoom-out:before{content:&quot;\e016&quot;;}
+.glyphicon-off:before{content:&quot;\e017&quot;;}
+.glyphicon-signal:before{content:&quot;\e018&quot;;}
+.glyphicon-cog:before{content:&quot;\e019&quot;;}
+.glyphicon-trash:before{content:&quot;\e020&quot;;}
+.glyphicon-home:before{content:&quot;\e021&quot;;}
+.glyphicon-file:before{content:&quot;\e022&quot;;}
+.glyphicon-time:before{content:&quot;\e023&quot;;}
+.glyphicon-road:before{content:&quot;\e024&quot;;}
+.glyphicon-download-alt:before{content:&quot;\e025&quot;;}
+.glyphicon-download:before{content:&quot;\e026&quot;;}
+.glyphicon-upload:before{content:&quot;\e027&quot;;}
+.glyphicon-inbox:before{content:&quot;\e028&quot;;}
+.glyphicon-play-circle:before{content:&quot;\e029&quot;;}
+.glyphicon-repeat:before{content:&quot;\e030&quot;;}
+.glyphicon-refresh:before{content:&quot;\e031&quot;;}
+.glyphicon-list-alt:before{content:&quot;\e032&quot;;}
+.glyphicon-flag:before{content:&quot;\e034&quot;;}
+.glyphicon-headphones:before{content:&quot;\e035&quot;;}
+.glyphicon-volume-off:before{content:&quot;\e036&quot;;}
+.glyphicon-volume-down:before{content:&quot;\e037&quot;;}
+.glyphicon-volume-up:before{content:&quot;\e038&quot;;}
+.glyphicon-qrcode:before{content:&quot;\e039&quot;;}
+.glyphicon-barcode:before{content:&quot;\e040&quot;;}
+.glyphicon-tag:before{content:&quot;\e041&quot;;}
+.glyphicon-tags:before{content:&quot;\e042&quot;;}
+.glyphicon-book:before{content:&quot;\e043&quot;;}
+.glyphicon-print:before{content:&quot;\e045&quot;;}
+.glyphicon-font:before{content:&quot;\e047&quot;;}
+.glyphicon-bold:before{content:&quot;\e048&quot;;}
+.glyphicon-italic:before{content:&quot;\e049&quot;;}
+.glyphicon-text-height:before{content:&quot;\e050&quot;;}
+.glyphicon-text-width:before{content:&quot;\e051&quot;;}
+.glyphicon-align-left:before{content:&quot;\e052&quot;;}
+.glyphicon-align-center:before{content:&quot;\e053&quot;;}
+.glyphicon-align-right:before{content:&quot;\e054&quot;;}
+.glyphicon-align-justify:before{content:&quot;\e055&quot;;}
+.glyphicon-list:before{content:&quot;\e056&quot;;}
+.glyphicon-indent-left:before{content:&quot;\e057&quot;;}
+.glyphicon-indent-right:before{content:&quot;\e058&quot;;}
+.glyphicon-facetime-video:before{content:&quot;\e059&quot;;}
+.glyphicon-picture:before{content:&quot;\e060&quot;;}
+.glyphicon-map-marker:before{content:&quot;\e062&quot;;}
+.glyphicon-adjust:before{content:&quot;\e063&quot;;}
+.glyphicon-tint:before{content:&quot;\e064&quot;;}
+.glyphicon-edit:before{content:&quot;\e065&quot;;}
+.glyphicon-share:before{content:&quot;\e066&quot;;}
+.glyphicon-check:before{content:&quot;\e067&quot;;}
+.glyphicon-move:before{content:&quot;\e068&quot;;}
+.glyphicon-step-backward:before{content:&quot;\e069&quot;;}
+.glyphicon-fast-backward:before{content:&quot;\e070&quot;;}
+.glyphicon-backward:before{content:&quot;\e071&quot;;}
+.glyphicon-play:before{content:&quot;\e072&quot;;}
+.glyphicon-pause:before{content:&quot;\e073&quot;;}
+.glyphicon-stop:before{content:&quot;\e074&quot;;}
+.glyphicon-forward:before{content:&quot;\e075&quot;;}
+.glyphicon-fast-forward:before{content:&quot;\e076&quot;;}
+.glyphicon-step-forward:before{content:&quot;\e077&quot;;}
+.glyphicon-eject:before{content:&quot;\e078&quot;;}
+.glyphicon-chevron-left:before{content:&quot;\e079&quot;;}
+.glyphicon-chevron-right:before{content:&quot;\e080&quot;;}
+.glyphicon-plus-sign:before{content:&quot;\e081&quot;;}
+.glyphicon-minus-sign:before{content:&quot;\e082&quot;;}
+.glyphicon-remove-sign:before{content:&quot;\e083&quot;;}
+.glyphicon-ok-sign:before{content:&quot;\e084&quot;;}
+.glyphicon-question-sign:before{content:&quot;\e085&quot;;}
+.glyphicon-info-sign:before{content:&quot;\e086&quot;;}
+.glyphicon-screenshot:before{content:&quot;\e087&quot;;}
+.glyphicon-remove-circle:before{content:&quot;\e088&quot;;}
+.glyphicon-ok-circle:before{content:&quot;\e089&quot;;}
+.glyphicon-ban-circle:before{content:&quot;\e090&quot;;}
+.glyphicon-arrow-left:before{content:&quot;\e091&quot;;}
+.glyphicon-arrow-right:before{content:&quot;\e092&quot;;}
+.glyphicon-arrow-up:before{content:&quot;\e093&quot;;}
+.glyphicon-arrow-down:before{content:&quot;\e094&quot;;}
+.glyphicon-share-alt:before{content:&quot;\e095&quot;;}
+.glyphicon-resize-full:before{content:&quot;\e096&quot;;}
+.glyphicon-resize-small:before{content:&quot;\e097&quot;;}
+.glyphicon-exclamation-sign:before{content:&quot;\e101&quot;;}
+.glyphicon-gift:before{content:&quot;\e102&quot;;}
+.glyphicon-leaf:before{content:&quot;\e103&quot;;}
+.glyphicon-eye-open:before{content:&quot;\e105&quot;;}
+.glyphicon-eye-close:before{content:&quot;\e106&quot;;}
+.glyphicon-warning-sign:before{content:&quot;\e107&quot;;}
+.glyphicon-plane:before{content:&quot;\e108&quot;;}
+.glyphicon-random:before{content:&quot;\e110&quot;;}
+.glyphicon-comment:before{content:&quot;\e111&quot;;}
+.glyphicon-magnet:before{content:&quot;\e112&quot;;}
+.glyphicon-chevron-up:before{content:&quot;\e113&quot;;}
+.glyphicon-chevron-down:before{content:&quot;\e114&quot;;}
+.glyphicon-retweet:before{content:&quot;\e115&quot;;}
+.glyphicon-shopping-cart:before{content:&quot;\e116&quot;;}
+.glyphicon-folder-close:before{content:&quot;\e117&quot;;}
+.glyphicon-folder-open:before{content:&quot;\e118&quot;;}
+.glyphicon-resize-vertical:before{content:&quot;\e119&quot;;}
+.glyphicon-resize-horizontal:before{content:&quot;\e120&quot;;}
+.glyphicon-hdd:before{content:&quot;\e121&quot;;}
+.glyphicon-bullhorn:before{content:&quot;\e122&quot;;}
+.glyphicon-certificate:before{content:&quot;\e124&quot;;}
+.glyphicon-thumbs-up:before{content:&quot;\e125&quot;;}
+.glyphicon-thumbs-down:before{content:&quot;\e126&quot;;}
+.glyphicon-hand-right:before{content:&quot;\e127&quot;;}
+.glyphicon-hand-left:before{content:&quot;\e128&quot;;}
+.glyphicon-hand-up:before{content:&quot;\e129&quot;;}
+.glyphicon-hand-down:before{content:&quot;\e130&quot;;}
+.glyphicon-circle-arrow-right:before{content:&quot;\e131&quot;;}
+.glyphicon-circle-arrow-left:before{content:&quot;\e132&quot;;}
+.glyphicon-circle-arrow-up:before{content:&quot;\e133&quot;;}
+.glyphicon-circle-arrow-down:before{content:&quot;\e134&quot;;}
+.glyphicon-globe:before{content:&quot;\e135&quot;;}
+.glyphicon-tasks:before{content:&quot;\e137&quot;;}
+.glyphicon-filter:before{content:&quot;\e138&quot;;}
+.glyphicon-fullscreen:before{content:&quot;\e140&quot;;}
+.glyphicon-dashboard:before{content:&quot;\e141&quot;;}
+.glyphicon-heart-empty:before{content:&quot;\e143&quot;;}
+.glyphicon-link:before{content:&quot;\e144&quot;;}
+.glyphicon-phone:before{content:&quot;\e145&quot;;}
+.glyphicon-usd:before{content:&quot;\e148&quot;;}
+.glyphicon-gbp:before{content:&quot;\e149&quot;;}
+.glyphicon-sort:before{content:&quot;\e150&quot;;}
+.glyphicon-sort-by-alphabet:before{content:&quot;\e151&quot;;}
+.glyphicon-sort-by-alphabet-alt:before{content:&quot;\e152&quot;;}
+.glyphicon-sort-by-order:before{content:&quot;\e153&quot;;}
+.glyphicon-sort-by-order-alt:before{content:&quot;\e154&quot;;}
+.glyphicon-sort-by-attributes:before{content:&quot;\e155&quot;;}
+.glyphicon-sort-by-attributes-alt:before{content:&quot;\e156&quot;;}
+.glyphicon-unchecked:before{content:&quot;\e157&quot;;}
+.glyphicon-expand:before{content:&quot;\e158&quot;;}
+.glyphicon-collapse-down:before{content:&quot;\e159&quot;;}
+.glyphicon-collapse-up:before{content:&quot;\e160&quot;;}
+.glyphicon-log-in:before{content:&quot;\e161&quot;;}
+.glyphicon-flash:before{content:&quot;\e162&quot;;}
+.glyphicon-log-out:before{content:&quot;\e163&quot;;}
+.glyphicon-new-window:before{content:&quot;\e164&quot;;}
+.glyphicon-record:before{content:&quot;\e165&quot;;}
+.glyphicon-save:before{content:&quot;\e166&quot;;}
+.glyphicon-open:before{content:&quot;\e167&quot;;}
+.glyphicon-saved:before{content:&quot;\e168&quot;;}
+.glyphicon-import:before{content:&quot;\e169&quot;;}
+.glyphicon-export:before{content:&quot;\e170&quot;;}
+.glyphicon-send:before{content:&quot;\e171&quot;;}
+.glyphicon-floppy-disk:before{content:&quot;\e172&quot;;}
+.glyphicon-floppy-saved:before{content:&quot;\e173&quot;;}
+.glyphicon-floppy-remove:before{content:&quot;\e174&quot;;}
+.glyphicon-floppy-save:before{content:&quot;\e175&quot;;}
+.glyphicon-floppy-open:before{content:&quot;\e176&quot;;}
+.glyphicon-credit-card:before{content:&quot;\e177&quot;;}
+.glyphicon-transfer:before{content:&quot;\e178&quot;;}
+.glyphicon-cutlery:before{content:&quot;\e179&quot;;}
+.glyphicon-header:before{content:&quot;\e180&quot;;}
+.glyphicon-compressed:before{content:&quot;\e181&quot;;}
+.glyphicon-earphone:before{content:&quot;\e182&quot;;}
+.glyphicon-phone-alt:before{content:&quot;\e183&quot;;}
+.glyphicon-tower:before{content:&quot;\e184&quot;;}
+.glyphicon-stats:before{content:&quot;\e185&quot;;}
+.glyphicon-sd-video:before{content:&quot;\e186&quot;;}
+.glyphicon-hd-video:before{content:&quot;\e187&quot;;}
+.glyphicon-subtitles:before{content:&quot;\e188&quot;;}
+.glyphicon-sound-stereo:before{content:&quot;\e189&quot;;}
+.glyphicon-sound-dolby:before{content:&quot;\e190&quot;;}
+.glyphicon-sound-5-1:before{content:&quot;\e191&quot;;}
+.glyphicon-sound-6-1:before{content:&quot;\e192&quot;;}
+.glyphicon-sound-7-1:before{content:&quot;\e193&quot;;}
+.glyphicon-copyright-mark:before{content:&quot;\e194&quot;;}
+.glyphicon-registration-mark:before{content:&quot;\e195&quot;;}
+.glyphicon-cloud-download:before{content:&quot;\e197&quot;;}
+.glyphicon-cloud-upload:before{content:&quot;\e198&quot;;}
+.glyphicon-tree-conifer:before{content:&quot;\e199&quot;;}
+.glyphicon-tree-deciduous:before{content:&quot;\e200&quot;;}
+.glyphicon-briefcase:before{content:&quot;\1f4bc&quot;;}
+.glyphicon-calendar:before{content:&quot;\1f4c5&quot;;}
+.glyphicon-pushpin:before{content:&quot;\1f4cc&quot;;}
+.glyphicon-paperclip:before{content:&quot;\1f4ce&quot;;}
+.glyphicon-camera:before{content:&quot;\1f4f7&quot;;}
+.glyphicon-lock:before{content:&quot;\1f512&quot;;}
+.glyphicon-bell:before{content:&quot;\1f514&quot;;}
+.glyphicon-bookmark:before{content:&quot;\1f516&quot;;}
+.glyphicon-fire:before{content:&quot;\1f525&quot;;}
+.glyphicon-wrench:before{content:&quot;\1f527&quot;;}
+&lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+    
+            
+                &lt;style&gt;
+                    .leaflet-image-layer {
+                        /* old android/safari*/
+                        image-rendering: -webkit-optimize-contrast;
+                        image-rendering: crisp-edges; /* safari */
+                        image-rendering: pixelated; /* chrome */
+                        image-rendering: -moz-crisp-edges; /* firefox */
+                        image-rendering: -o-crisp-edges; /* opera */
+                        -ms-interpolation-mode: nearest-neighbor; /* ie */
+                    }
+                &lt;/style&gt;
+            
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_4cd994e3e93cacdfd39633e7c8ea942a&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_4cd994e3e93cacdfd39633e7c8ea942a = L.map(
+                &quot;map_4cd994e3e93cacdfd39633e7c8ea942a&quot;,
+                {
+                    center: [47.8, 15.8],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 7,
+  &quot;zoomControl&quot;: false,
+  &quot;preferCanvas&quot;: false,
+  &quot;scrollWheelZoom&quot;: false,
+  &quot;dragging&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b89d1d9cc0c00fae3ecbda22e3b16ce5 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 19,
+  &quot;maxNativeZoom&quot;: 19,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=\&quot;https://www.openstreetmap.org/copyright\&quot;\u003eOpenStreetMap\u003c/a\u003e contributors&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_b89d1d9cc0c00fae3ecbda22e3b16ce5.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+
+        function geo_json_710286374ae271cf38d2acee3b773fe1_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== &quot;function&quot;) {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_710286374ae271cf38d2acee3b773fe1 = L.geoJson(null, {
+                onEachFeature: geo_json_710286374ae271cf38d2acee3b773fe1_onEachFeature,
+            
+            ...{
+}
+        });
+
+        function geo_json_710286374ae271cf38d2acee3b773fe1_add (data) {
+            geo_json_710286374ae271cf38d2acee3b773fe1
+                .addData(data);
+        }
+            geo_json_710286374ae271cf38d2acee3b773fe1_add({&quot;coordinates&quot;: [[[17.710928010825853, 49.257630084442496], [13.881798300915221, 49.257630084442496], [13.881798300915221, 46.34747715326259], [17.710928010825853, 46.34747715326259], [17.710928010825853, 49.257630084442496]]], &quot;type&quot;: &quot;Polygon&quot;});
+        geo_json_710286374ae271cf38d2acee3b773fe1.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+            geo_json_710286374ae271cf38d2acee3b773fe1.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_ffe2437a47a70ac3148f4a3a2cb1802f = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221007T170811__VV_A117_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_ffe2437a47a70ac3148f4a3a2cb1802f.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_fc5b5a75942136cedde173bb5c4df4bc = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221007T170746__VV_A117_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_fc5b5a75942136cedde173bb5c4df4bc.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_c32392c8b1298092196ecc5c65ff9614 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221007T170721__VV_A117_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_c32392c8b1298092196ecc5c65ff9614.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_4a09f5750a5607bdd6e8cc0f10c07868 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221007T170721__VV_A117_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_4a09f5750a5607bdd6e8cc0f10c07868.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_f97bb2208a10c41f7fece07ff47f8d91 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221007T170656__VV_A117_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_f97bb2208a10c41f7fece07ff47f8d91.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_231809a2b99344fa1641ce2532dff014 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221007T170631__VV_A117_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_231809a2b99344fa1641ce2532dff014.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_2a927a67e499aa271f175197f7a6bb21 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221006T051947__VV_D095_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_2a927a67e499aa271f175197f7a6bb21.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_dc739ea8c69f0c250b4fb568251f0ba0 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221006T051922__VV_D095_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_dc739ea8c69f0c250b4fb568251f0ba0.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_5a0989d257ddd87c7ee56af47e363e40 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221006T051857__VV_D095_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_5a0989d257ddd87c7ee56af47e363e40.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_b6015d1ed26a69a53808cf0d74fcbf73 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221006T051857__VV_D095_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_b6015d1ed26a69a53808cf0d74fcbf73.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_e3588bd62f986bc3f4c04d2e88d53c6e = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221006T051857__VV_D095_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_e3588bd62f986bc3f4c04d2e88d53c6e.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_d6e1e86a1231fd67ce0c44beff53b5ca = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221006T051857__VV_D095_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_d6e1e86a1231fd67ce0c44beff53b5ca.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_a34c67af7e30906088abfab4192dac69 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221006T051832__VV_D095_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_a34c67af7e30906088abfab4192dac69.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_8f5e1cb59a7d7f05568c19d2d8c83ddf = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221006T051832__VV_D095_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_8f5e1cb59a7d7f05568c19d2d8c83ddf.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_0d4ce8bb3a75a6c624c793a10dbf7a85 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221006T051807__VV_D095_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_0d4ce8bb3a75a6c624c793a10dbf7a85.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_5cef94515fa5f3ebd57360556929c057 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221006T051807__VV_D095_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_5cef94515fa5f3ebd57360556929c057.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_e4ad1b714834ba1487f05c72998a6f86 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221004T164341__VV_A073_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_e4ad1b714834ba1487f05c72998a6f86.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_72c22f965101361da247211026c4c0f1 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221004T164316__VV_A073_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_72c22f965101361da247211026c4c0f1.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_db26c057b5fe89a9f6162a68f1b99901 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221004T164251__VV_A073_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_db26c057b5fe89a9f6162a68f1b99901.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_a825416fdb8daada03a890704ad89982 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221004T164251__VV_A073_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_a825416fdb8daada03a890704ad89982.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_98896a787d7e646bb62fc2e16ba34671 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221004T164226__VV_A073_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_98896a787d7e646bb62fc2e16ba34671.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_0c7d49c7b6beff0059fce0a1e082389f = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221004T164201__VV_A073_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_0c7d49c7b6beff0059fce0a1e082389f.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_6af490239474a357f844f3c2d6706fab = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221004T053519__VV_D066_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_6af490239474a357f844f3c2d6706fab.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_573de22cccb47a18f7749e89170b954e = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221004T053454__VV_D066_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_573de22cccb47a18f7749e89170b954e.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_946658af7a2e1d418732aa2203fc2ab7 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_NA020M/E036N075T3/SIG0_20221003T180255__VV_D059_E036N075T3_NA020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[48.75587082731082, -178.46985883164925], [51.96814685810471, 179.79983153410512]],
+                {
+}
+            );
+        
+    
+            image_overlay_946658af7a2e1d418732aa2203fc2ab7.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_cbb3d55b2f6459f69979680a766d4a47 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221003T045452__VV_D051_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_cbb3d55b2f6459f69979680a766d4a47.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_0ef45bb5effd60d62021839d0691b287 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221003T045427__VV_D051_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_0ef45bb5effd60d62021839d0691b287.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_f840a89ad5ef63df63a1eafbaad6241c = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221003T045427__VV_D051_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_f840a89ad5ef63df63a1eafbaad6241c.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_41257135e19f53efaf19e48678330480 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221003T045402__VV_D051_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_41257135e19f53efaf19e48678330480.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_b78e57429fb20d8a628ea13d3e91d8ff = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221003T045337__VV_D051_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_b78e57429fb20d8a628ea13d3e91d8ff.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_1992b5090a6fe7ea0ab86185f2b8f68d = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221002T165954__VV_A044_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_1992b5090a6fe7ea0ab86185f2b8f68d.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_4bb88651118a67d8e1f0b0fddefd72a0 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221002T165954__VV_A044_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_4bb88651118a67d8e1f0b0fddefd72a0.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_64591b51885e4363604a484ce4e50bfa = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221002T165929__VV_A044_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_64591b51885e4363604a484ce4e50bfa.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_7a79d24b1ba96e2abfa7121592af38f4 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221002T165929__VV_A044_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_7a79d24b1ba96e2abfa7121592af38f4.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_55134b695433d8578d41f626c06e2488 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221002T165904__VV_A044_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_55134b695433d8578d41f626c06e2488.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_f4fbc4fc191de4226404ea9f9a2bb134 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221002T165904__VV_A044_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_f4fbc4fc191de4226404ea9f9a2bb134.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_02b208d64a590e9168590c33fab39aba = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221002T165904__VV_A044_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_02b208d64a590e9168590c33fab39aba.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_9d34e3739deb02ddf9550e81b50a76ee = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221002T165904__VV_A044_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_9d34e3739deb02ddf9550e81b50a76ee.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_e4bb7565721610d3aa3640ca489012d2 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221002T165839__VV_A044_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_e4bb7565721610d3aa3640ca489012d2.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_d991cc64432f59f082b4f6aef1308f3f = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221002T165839__VV_A044_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_d991cc64432f59f082b4f6aef1308f3f.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_0534b7844065420be03da29e27bc6da7 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221001T051136__VV_D022_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_0534b7844065420be03da29e27bc6da7.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_1ba5ab6fefb766bb0be7af8b8c66aad5 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221001T051136__VV_D022_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_1ba5ab6fefb766bb0be7af8b8c66aad5.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_2f3c3ae894176c3effe6cd014387fbc2 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221001T051111__VV_D022_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_2f3c3ae894176c3effe6cd014387fbc2.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_37a1588caa4f911c426cbf3aee8fa230 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221001T051111__VV_D022_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_37a1588caa4f911c426cbf3aee8fa230.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_09af4c79f78cfefac71b45b8cd9794e5 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221001T051046__VV_D022_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_09af4c79f78cfefac71b45b8cd9794e5.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_cd0fadd3a6e9ecefd3d2ed9b10bb435d = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N012T3/SIG0_20221001T051046__VV_D022_E051N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[44.30312794759763, 14.300858713240709], [47.258967109670905, 18.510048506404672]],
+                {
+}
+            );
+        
+    
+            image_overlay_cd0fadd3a6e9ecefd3d2ed9b10bb435d.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_eaea341ccc723839ad2bd1ea864a8d0a = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221001T051046__VV_D022_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_eaea341ccc723839ad2bd1ea864a8d0a.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_41fdf804aa015f88693b4432c20ef6d7 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N012T3/SIG0_20221001T051046__VV_D022_E048N012T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[43.90398467125304, 10.428304773879525], [46.97589438776257, 14.773124633455096]],
+                {
+}
+            );
+        
+    
+            image_overlay_41fdf804aa015f88693b4432c20ef6d7.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_352194b39e57b5e8b94f9da37780e561 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221001T051021__VV_D022_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_352194b39e57b5e8b94f9da37780e561.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_8dabb1b58c2a97912115b482326364b9 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221001T051021__VV_D022_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_8dabb1b58c2a97912115b482326364b9.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_7232755a1ed5c15a3016b00a76262327 = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E051N015T3/SIG0_20221001T050956__VV_D022_E051N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.97589438776257, 13.764210082457867], [49.946137426193815, 18.226337492631504]],
+                {
+}
+            );
+        
+    
+            image_overlay_7232755a1ed5c15a3016b00a76262327.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var image_overlay_bfb78e2f6f7a790cde6ec8cfc60086dd = L.imageOverlay(
+                &quot;https://data.eodc.eu/collections/SENTINEL1_SIG0_20M/V1M1R1/EQUI7_EU020M/E048N015T3/SIG0_20221001T050956__VV_D022_E048N015T3_EU020M_V1M1R1_S1AIWGRDH_TUWIEN.tif/thumbnail&quot;,
+                [[46.551778699301416, 9.68932306318512], [49.64394265685644, 14.300858713240709]],
+                {
+}
+            );
+        
+    
+            image_overlay_bfb78e2f6f7a790cde6ec8cfc60086dd.addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+        
+    
+            var layer_control_2eac1c60b9bc32738a0133f9894c4816_layers = {
+                base_layers : {
+                    &quot;openstreetmap&quot; : tile_layer_b89d1d9cc0c00fae3ecbda22e3b16ce5,
+                },
+                overlays :  {
+                    &quot;Area of Interest&quot; : geo_json_710286374ae271cf38d2acee3b773fe1,
+                    &quot;macro_element_ffe2437a47a70ac3148f4a3a2cb1802f&quot; : image_overlay_ffe2437a47a70ac3148f4a3a2cb1802f,
+                    &quot;macro_element_fc5b5a75942136cedde173bb5c4df4bc&quot; : image_overlay_fc5b5a75942136cedde173bb5c4df4bc,
+                    &quot;macro_element_c32392c8b1298092196ecc5c65ff9614&quot; : image_overlay_c32392c8b1298092196ecc5c65ff9614,
+                    &quot;macro_element_4a09f5750a5607bdd6e8cc0f10c07868&quot; : image_overlay_4a09f5750a5607bdd6e8cc0f10c07868,
+                    &quot;macro_element_f97bb2208a10c41f7fece07ff47f8d91&quot; : image_overlay_f97bb2208a10c41f7fece07ff47f8d91,
+                    &quot;macro_element_231809a2b99344fa1641ce2532dff014&quot; : image_overlay_231809a2b99344fa1641ce2532dff014,
+                    &quot;macro_element_2a927a67e499aa271f175197f7a6bb21&quot; : image_overlay_2a927a67e499aa271f175197f7a6bb21,
+                    &quot;macro_element_dc739ea8c69f0c250b4fb568251f0ba0&quot; : image_overlay_dc739ea8c69f0c250b4fb568251f0ba0,
+                    &quot;macro_element_5a0989d257ddd87c7ee56af47e363e40&quot; : image_overlay_5a0989d257ddd87c7ee56af47e363e40,
+                    &quot;macro_element_b6015d1ed26a69a53808cf0d74fcbf73&quot; : image_overlay_b6015d1ed26a69a53808cf0d74fcbf73,
+                    &quot;macro_element_e3588bd62f986bc3f4c04d2e88d53c6e&quot; : image_overlay_e3588bd62f986bc3f4c04d2e88d53c6e,
+                    &quot;macro_element_d6e1e86a1231fd67ce0c44beff53b5ca&quot; : image_overlay_d6e1e86a1231fd67ce0c44beff53b5ca,
+                    &quot;macro_element_a34c67af7e30906088abfab4192dac69&quot; : image_overlay_a34c67af7e30906088abfab4192dac69,
+                    &quot;macro_element_8f5e1cb59a7d7f05568c19d2d8c83ddf&quot; : image_overlay_8f5e1cb59a7d7f05568c19d2d8c83ddf,
+                    &quot;macro_element_0d4ce8bb3a75a6c624c793a10dbf7a85&quot; : image_overlay_0d4ce8bb3a75a6c624c793a10dbf7a85,
+                    &quot;macro_element_5cef94515fa5f3ebd57360556929c057&quot; : image_overlay_5cef94515fa5f3ebd57360556929c057,
+                    &quot;macro_element_e4ad1b714834ba1487f05c72998a6f86&quot; : image_overlay_e4ad1b714834ba1487f05c72998a6f86,
+                    &quot;macro_element_72c22f965101361da247211026c4c0f1&quot; : image_overlay_72c22f965101361da247211026c4c0f1,
+                    &quot;macro_element_db26c057b5fe89a9f6162a68f1b99901&quot; : image_overlay_db26c057b5fe89a9f6162a68f1b99901,
+                    &quot;macro_element_a825416fdb8daada03a890704ad89982&quot; : image_overlay_a825416fdb8daada03a890704ad89982,
+                    &quot;macro_element_98896a787d7e646bb62fc2e16ba34671&quot; : image_overlay_98896a787d7e646bb62fc2e16ba34671,
+                    &quot;macro_element_0c7d49c7b6beff0059fce0a1e082389f&quot; : image_overlay_0c7d49c7b6beff0059fce0a1e082389f,
+                    &quot;macro_element_6af490239474a357f844f3c2d6706fab&quot; : image_overlay_6af490239474a357f844f3c2d6706fab,
+                    &quot;macro_element_573de22cccb47a18f7749e89170b954e&quot; : image_overlay_573de22cccb47a18f7749e89170b954e,
+                    &quot;macro_element_946658af7a2e1d418732aa2203fc2ab7&quot; : image_overlay_946658af7a2e1d418732aa2203fc2ab7,
+                    &quot;macro_element_cbb3d55b2f6459f69979680a766d4a47&quot; : image_overlay_cbb3d55b2f6459f69979680a766d4a47,
+                    &quot;macro_element_0ef45bb5effd60d62021839d0691b287&quot; : image_overlay_0ef45bb5effd60d62021839d0691b287,
+                    &quot;macro_element_f840a89ad5ef63df63a1eafbaad6241c&quot; : image_overlay_f840a89ad5ef63df63a1eafbaad6241c,
+                    &quot;macro_element_41257135e19f53efaf19e48678330480&quot; : image_overlay_41257135e19f53efaf19e48678330480,
+                    &quot;macro_element_b78e57429fb20d8a628ea13d3e91d8ff&quot; : image_overlay_b78e57429fb20d8a628ea13d3e91d8ff,
+                    &quot;macro_element_1992b5090a6fe7ea0ab86185f2b8f68d&quot; : image_overlay_1992b5090a6fe7ea0ab86185f2b8f68d,
+                    &quot;macro_element_4bb88651118a67d8e1f0b0fddefd72a0&quot; : image_overlay_4bb88651118a67d8e1f0b0fddefd72a0,
+                    &quot;macro_element_64591b51885e4363604a484ce4e50bfa&quot; : image_overlay_64591b51885e4363604a484ce4e50bfa,
+                    &quot;macro_element_7a79d24b1ba96e2abfa7121592af38f4&quot; : image_overlay_7a79d24b1ba96e2abfa7121592af38f4,
+                    &quot;macro_element_55134b695433d8578d41f626c06e2488&quot; : image_overlay_55134b695433d8578d41f626c06e2488,
+                    &quot;macro_element_f4fbc4fc191de4226404ea9f9a2bb134&quot; : image_overlay_f4fbc4fc191de4226404ea9f9a2bb134,
+                    &quot;macro_element_02b208d64a590e9168590c33fab39aba&quot; : image_overlay_02b208d64a590e9168590c33fab39aba,
+                    &quot;macro_element_9d34e3739deb02ddf9550e81b50a76ee&quot; : image_overlay_9d34e3739deb02ddf9550e81b50a76ee,
+                    &quot;macro_element_e4bb7565721610d3aa3640ca489012d2&quot; : image_overlay_e4bb7565721610d3aa3640ca489012d2,
+                    &quot;macro_element_d991cc64432f59f082b4f6aef1308f3f&quot; : image_overlay_d991cc64432f59f082b4f6aef1308f3f,
+                    &quot;macro_element_0534b7844065420be03da29e27bc6da7&quot; : image_overlay_0534b7844065420be03da29e27bc6da7,
+                    &quot;macro_element_1ba5ab6fefb766bb0be7af8b8c66aad5&quot; : image_overlay_1ba5ab6fefb766bb0be7af8b8c66aad5,
+                    &quot;macro_element_2f3c3ae894176c3effe6cd014387fbc2&quot; : image_overlay_2f3c3ae894176c3effe6cd014387fbc2,
+                    &quot;macro_element_37a1588caa4f911c426cbf3aee8fa230&quot; : image_overlay_37a1588caa4f911c426cbf3aee8fa230,
+                    &quot;macro_element_09af4c79f78cfefac71b45b8cd9794e5&quot; : image_overlay_09af4c79f78cfefac71b45b8cd9794e5,
+                    &quot;macro_element_cd0fadd3a6e9ecefd3d2ed9b10bb435d&quot; : image_overlay_cd0fadd3a6e9ecefd3d2ed9b10bb435d,
+                    &quot;macro_element_eaea341ccc723839ad2bd1ea864a8d0a&quot; : image_overlay_eaea341ccc723839ad2bd1ea864a8d0a,
+                    &quot;macro_element_41fdf804aa015f88693b4432c20ef6d7&quot; : image_overlay_41fdf804aa015f88693b4432c20ef6d7,
+                    &quot;macro_element_352194b39e57b5e8b94f9da37780e561&quot; : image_overlay_352194b39e57b5e8b94f9da37780e561,
+                    &quot;macro_element_8dabb1b58c2a97912115b482326364b9&quot; : image_overlay_8dabb1b58c2a97912115b482326364b9,
+                    &quot;macro_element_7232755a1ed5c15a3016b00a76262327&quot; : image_overlay_7232755a1ed5c15a3016b00a76262327,
+                    &quot;macro_element_bfb78e2f6f7a790cde6ec8cfc60086dd&quot; : image_overlay_bfb78e2f6f7a790cde6ec8cfc60086dd,
+                },
+            };
+            let layer_control_2eac1c60b9bc32738a0133f9894c4816 = L.control.layers(
+                layer_control_2eac1c60b9bc32738a0133f9894c4816_layers.base_layers,
+                layer_control_2eac1c60b9bc32738a0133f9894c4816_layers.overlays,
+                {
+  &quot;position&quot;: &quot;topright&quot;,
+  &quot;collapsed&quot;: true,
+  &quot;autoZIndex&quot;: true,
+}
+            ).addTo(map_4cd994e3e93cacdfd39633e7c8ea942a);
+
+        
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>
